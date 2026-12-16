@@ -1,0 +1,13 @@
+.git
+engine/.git
+.venv
+.cache
+node_modules
+*/node_modules
+*/*/node_modules
+web-ui/.next
+shared-media/uploads/*
+shared-media/processed/*
+shared-media/renders/*
+shared-media/assets/*
+engine/editor/.state/*.json

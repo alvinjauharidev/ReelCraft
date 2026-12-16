@@ -1,0 +1,30 @@
+services:
+  reelcraft:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reelcraft
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "4317:4317"
+    environment:
+      - AI_VIDEO_EDITOR_ALLOW_RENDER=1
+      - AI_VIDEO_EDITOR_PORT=4317
+      - AI_VIDEO_EDITOR_HOST=0.0.0.0
+      - AI_VIDEO_EDITOR_STATE=/app/engine/editor/.state
+      - AIVE_ENGINE_URL=http://127.0.0.1:4317
+      - REELCRAFT_ROOT=/app
+      - WHISPER_MODEL=base
+      - WHISPER_COMPUTE_TYPE=int8
+      - WHISPER_DEVICE=cpu
+      - WHISPER_MODEL_DIR=/app/.cache/whisper
+      - REELCRAFT_HEMAT_TOKEN=1
+    volumes:
+      - ./shared-media:/app/shared-media
+      - ./playbooks:/app/playbooks
+      - ./.aive:/app/.aive
+      - whisper-cache:/app/.cache/whisper
+
+volumes:
+  whisper-cache:

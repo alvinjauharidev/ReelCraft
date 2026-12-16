@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Dependencies & Caches
+node_modules/
+**/node_modules/
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+
+# Next.js Build
+web-ui/.next/
+web-ui/out/
+
+# Runtime State & Generated Media
+.aive/
+engine/editor/.state/
+shared-media/
+video-reference-style/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.part.mp4
